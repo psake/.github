@@ -1,4 +1,4 @@
-# spell-checker:ignore BHPS PSGALLERY pwsh
+# spell-checker:ignore BHPS PSGALLERY pwsh BuildHelpers
 name: Publish Module
 
 concurrency:
@@ -45,8 +45,12 @@ jobs:
         id: check_if_versions_bumped
         shell: pwsh
         run: |
-          Install-Module BuildHelpers
-          Import-Module BuildHelpers
+          # PSGallery is untrusted, so Install-Module prompts. A non-interactive
+          # runner declines that prompt and the job fails with
+          # "User declined to install module (BuildHelpers)".
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name BuildHelpers -Repository PSGallery -Scope CurrentUser -Force -ErrorAction Stop
+          Import-Module -Name BuildHelpers -ErrorAction Stop
           Set-BuildEnvironment -Force
           [version]$githubVersion = Get-MetaData -Path $env:BHPSModuleManifest -PropertyName 'ModuleVersion' -ErrorAction 'Stop'
           Write-Host "Current Version: $githubVersion"
