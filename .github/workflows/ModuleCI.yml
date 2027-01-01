@@ -57,7 +57,7 @@ jobs:
           validation_level: ${{ inputs.changelog_validation_level }}
           validation_depth: ${{ inputs.changelog_validation_depth }}
           path: ./CHANGELOG.md
-      - uses: streetsidesoftware/cspell-action@v9
+      - uses: streetsidesoftware/cspell-action@v10
         with:
           strict: false
           suggestions: true
@@ -66,7 +66,7 @@ jobs:
         name: Apply PSScriptAnalyzer Fixes
         run: Invoke-ScriptAnalyzer . -Fix
       - name: PSScriptAnalyzer Fixes
-        uses: reviewdog/action-suggester@v1.27.0
+        uses: reviewdog/action-suggester@v1.27.1
         with:
           tool_name: "PSScriptAnalyzer"
   test:
